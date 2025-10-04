@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600&family=Sansita+Swashed:wght@700&display=swap');
+
+/* --- ตัวแปรสีและฟอนต์ (หัวใจของธีม) --- */
+:root {
+    --bg-cream: #F8F4E8;
+    --text-green: #2C4A42;
+    --accent-blue: #87CEEB;
+    --accent-blue-hover: #6abde0;
+    --border-brown: #A38C7A;
+    --font-heading: 'Sansita Swashed', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* --- สไตล์เริ่มต้น & ทั่วไป --- */
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: var(--bg-cream);
+    color: var(--text-green);
+    font-family: var(--font-body);
+    line-height: 1.7; /* เพิ่มระยะห่างระหว่างบรรทัดให้อ่านง่ายขึ้น */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-green);
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; }
+p  { font-size: 1.1rem; }
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-green);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-blue);
+}
+
+/* --- Navigation Bar --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 2px dotted var(--border-brown); /* เส้นประน่ารักๆ */
+}
+
+.logo-link {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.menu-grp {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.menu-list a.active {
+    color: var(--accent-blue);
+    font-weight: 700;
+}
+
+/* --- Layout ทั่วไป --- */
+.container {
+    padding: 3rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-tem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem; /* เพิ่มช่องว่างระหว่าง Grid */
+    align-items: center;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* --- ปุ่มสไตล์มูมิน --- */
+.btn {
+    background-color: var(--accent-blue);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: inline-block; /* ทำให้ <a> แสดงผลเหมือนปุ่ม */
+}
+
+.btn:hover {
+    background-color: var(--accent-blue-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+/* --- สไตล์เฉพาะหน้า (จะเพิ่มขึ้นเรื่อยๆ) --- */
+
+/* About Page */
+.about-img {
+    width: 100%;
+    border-radius: 20px; /* ขอบมนขึ้น */
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-text h2 {
+    margin-top: 0;
+}
+
+.about-footer {
+    text-align: center;
+    margin-top: 3rem;
+}
+/* --- Index Page (Homepage) --- */
+.intro-content h1 {
+    line-height: 1.2; /* ทำให้หัวข้อที่ขึ้นบรรทัดใหม่ไม่ห่างกันเกินไป */
+}
+
+.profile-pic {
+    width: 80%; /* ควบคุมขนาดรูปภาพที่นี่ */
+    max-width: 400px;
+    border-radius: 50%; /* ทำให้เป็นวงกลม */
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.intro-so {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.intro-so a i {
+    font-size: 2rem; /* ขนาดไอคอน */
+    color: var(--text-green);
+    transition: all 0.3s ease;
+}
+
+.intro-so a:hover i {
+    color: var(--accent-blue);
+    transform: scale(1.1);
+}
+
+/* Tech Stacks Section */
+.sub-intro {
+    text-align: center;
+    margin-top: 5rem;
+    padding: 3rem;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.intro-stack {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stack-list img {
+    height: 50px; /* กำหนดขนาดไอคอนให้เท่ากัน */
+    transition: transform 0.3s ease;
+}
+
+.stack-list img:hover {
+    transform: scale(1.15) rotate(5deg); /* เพิ่มลูกเล่นตอน hover */
+}
+
+/* --- Portfolio Page --- */
+.portfolio-item {
+    padding: 2rem;
+    margin-bottom: 4rem;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+.portfolio-image img {
+    width: 100%;
+    border-radius: 15px;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-image img:hover {
+    transform: scale(1.05);
+}
+
+.portfolio-details h2 {
+    margin-top: 0;
+}
+
+.portfolio-links {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.github-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.github-link i {
+    font-size: 1.5rem;
+}
+
+/* --- ลูกเล่นพิเศษ! สลับข้างรูปภาพอัตโนมัติ --- */
+.portfolio-item:nth-child(even) .portfolio-image {
+    order: 2; /* สั่งให้รูปภาพไปอยู่คอลัมน์ที่ 2 */
+}
+
+/* --- Contact Page (talk.html) --- */
+.page-title p {
+    max-width: 500px;
+    margin: 0 auto; /* ทำให้ p อยู่ตรงกลาง */
+}
+
+.contact-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.contact-card {
+    background-color: white;
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact-card img {
+    height: 80px;
+    margin: 0 auto 1rem;
+}
+
+.contact-card h3 {
+    font-family: var(--font-body); /* ใช้ฟอนต์ธรรมดาเพื่อให้ดูเป็นระเบียบ */
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--text-green);
+}
+
+.contact-card a, .contact-card p {
+    font-weight: 400;
+    word-break: break-all; /* สำหรับอีเมลยาวๆ จะได้ไม่ล้น Card */
+}
+
+.contact-card a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
